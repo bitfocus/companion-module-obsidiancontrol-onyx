@@ -1,7 +1,8 @@
 import { InstanceStatus, TelnetHelper } from '@companion-module/base'
 
-const payloadRegex = /200 Ok\r\n([\s\S]*?)\r\n.\r\n/
+const payloadRegex = /200 Ok\r\n(.*?)\r\n\.\r\n/s
 const cueRegex = /^(\d+)\s+-\s+(.+)$/
+let receiveBuffer = ''
 
 // Function to send Telnet command to Onyx console
 export async function sendCommand(cmd, self) {
@@ -13,31 +14,54 @@ export async function sendCommand(cmd, self) {
 	}
 }
 
-/** Parses incoming data from Onyx Manager */
-function parseData(data) {
-	const match = data.match(payloadRegex)
-	if (match) {
+/**
+ * Extracts all complete QLActive payloads from a buffer
+ * @param {string} buffer
+ * @returns {{ cuelists: number[] | null, remaining: string }}
+ */
+export function extractCuelists(buffer) {
+	let remaining = buffer
+	let match
+	let latestCuelists = null
+
+	while ((match = remaining.match(payloadRegex))) {
 		const content = match[1]
 
 		if (content === 'No Active Qlist in List') {
-			return []
+			latestCuelists = []
 		} else {
-			const cueLists = content.split('\r\n')
-			let activeCuelists = []
-			cueLists.forEach((l) => {
-				const cueMatch = l.match(cueRegex)
-				if (cueMatch) {
-					const cueNumber = parseInt(cueMatch[1])
-					activeCuelists.push(cueNumber)
-				}
-			})
-			return activeCuelists
+			const parsed = content
+				.split('\r\n')
+				.filter((line) => line.length > 0)
+				.flatMap((line) => {
+					const m = line.match(cueRegex)
+					return m ? [parseInt(m[1], 10)] : []
+				})
+
+			if (parsed.length > 0) {
+				latestCuelists = parsed
+			}
 		}
+
+		remaining = remaining.slice(match.index + match[0].length)
 	}
+
+	return { cuelists: latestCuelists, remaining }
 }
 
-// Create new TCP/Telnet socket and attempt to connect
+/** Create new TCP/Telnet socket and attempt to connect */
 export function createTelnetClient(self) {
+	if (self.pollTimer) {
+		clearInterval(self.pollTimer)
+		self.pollTimer = undefined
+	}
+	if (self.socket) {
+		self.socket.destroy()
+		self.socket = null
+	}
+	self.receiveBuffer = ''
+	self.activeCuelists = []
+
 	self.socket = new TelnetHelper(self.config.host, self.config.port, { reconnect: true, reconnect_interval: 2000 })
 
 	self.socket.on('status_change', (status, message) => {
@@ -51,10 +75,6 @@ export function createTelnetClient(self) {
 
 		// Start polling for active cuelists, only if using ONYX Manager
 		if (self.config.usingManager) {
-			if (self.pollTimer) {
-				clearInterval(self.pollTimer)
-			}
-
 			self.log('debug', `Polling interval: ${self.config.polling_interval}`)
 			self.pollTimer = setInterval(() => {
 				sendCommand('QLActive', self)
@@ -65,7 +85,6 @@ export function createTelnetClient(self) {
 	self.socket.on('error', (err) => {
 		self.log('error', 'Error with connection to console: ' + err.message)
 		self.updateStatus(InstanceStatus.ConnectionFailure)
-		// reconnection logic
 	})
 
 	self.socket.on('close', (hadError) => {
@@ -74,17 +93,26 @@ export function createTelnetClient(self) {
 		} else {
 			self.log('error', 'Socket closed.')
 		}
+
+		if (self.pollTimer) {
+			clearInterval(self.pollTimer)
+			self.pollTimer = undefined
+		}
 	})
 
 	self.socket.on('data', (buffer) => {
-		const data = buffer.toString('utf8')
-		self.log('debug', `Received data: ${data}`)
+		receiveBuffer += buffer.toString('utf8')
 
-		self.activeCuelists = parseData(data)
+		const { cuelists, remaining } = extractCuelists(self.receiveBuffer)
+		self.receiveBuffer = remaining
 
-		self.setVariableValues({
-			activeCuelists: self.activeCuelists,
-		})
-		self.checkFeedbacks('ActiveCuelist')
+		if (cuelists !== null) {
+			self.activeCuelists = cuelists
+
+			self.setVariableValues({
+				activeCuelists: self.activeCuelists.join(', ') || 'None',
+			})
+			self.checkFeedbacks('ActiveCuelist')
+		}
 	})
 }

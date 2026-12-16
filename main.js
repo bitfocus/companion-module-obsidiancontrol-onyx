@@ -10,7 +10,6 @@ import { UpdateFeedbacks } from './src/feedbacks.js'
 class ModuleInstance extends InstanceBase {
 	constructor(internal) {
 		super(internal)
-		this.activeCuelists = []
 	}
 
 	async init(config) {
@@ -31,7 +30,7 @@ class ModuleInstance extends InstanceBase {
 	async destroy() {
 		if (this.socket) {
 			this.socket.destroy()
-			delete this.socket
+			this.socket = null
 		}
 
 		this.log('debug', 'Onyx module instance destroyed.')

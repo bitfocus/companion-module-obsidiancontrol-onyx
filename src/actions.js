@@ -9,11 +9,10 @@ export function UpdateActions(self) {
 		options: [
 			{
 				id: 'cuelist',
-				type: 'textinput',
+				type: 'number',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
-				asInteger: true,
 			},
 		],
 		callback: async (event) => {
@@ -35,15 +34,14 @@ export function UpdateActions(self) {
 			},
 			{
 				id: 'cuelist',
-				type: 'textinput',
+				type: 'number',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
-				asInteger: true,
 			},
 			{
 				id: 'cue',
-				type: 'textinput',
+				type: 'number',
 				useVariables: true,
 				label: 'Cue Number',
 				default: 1,
@@ -59,11 +57,10 @@ export function UpdateActions(self) {
 		options: [
 			{
 				id: 'cuelist',
-				type: 'textinput',
+				type: 'number',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
-				asInteger: true,
 			},
 		],
 		callback: async (event) => {
@@ -76,11 +73,10 @@ export function UpdateActions(self) {
 		options: [
 			{
 				id: 'cuelist',
-				type: 'textinput',
+				type: 'number',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
-				asInteger: true,
 			},
 		],
 		callback: async (event) => {
@@ -93,11 +89,10 @@ export function UpdateActions(self) {
 		options: [
 			{
 				id: 'cuelist',
-				type: 'textinput',
+				type: 'number',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
-				asInteger: true,
 			},
 			{
 				id: 'level',
@@ -127,11 +122,10 @@ export function UpdateActions(self) {
 			},
 			{
 				id: 'schedule',
-				type: 'textinput',
+				type: 'number',
 				useVariables: true,
 				label: 'Schedule Number',
 				default: 1,
-				asInteger: true,
 			},
 		],
 		callback: async (event) => {

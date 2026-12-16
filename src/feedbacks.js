@@ -20,7 +20,8 @@ export async function UpdateFeedbacks(self) {
 				},
 			],
 			callback: (feedback) => {
-				return self.activeCuelists.indexOf(parseInt(feedback.options.cuelist)) > -1 ? true : false
+				const active = Array.isArray(self.activeCuelists) ? self.activeCuelists : []
+				return active.includes(parseInt(feedback.options.cuelist, 10))
 			},
 		},
 	})
