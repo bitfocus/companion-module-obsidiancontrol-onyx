@@ -46,7 +46,7 @@ class ModuleInstance extends InstanceBase {
 			this.socket.destroy()
 			this.socket = null
 		}
-			if (this.pollTimer) {
+		if (this.pollTimer) {
 			clearInterval(this.pollTimer)
 			this.pollTimer = undefined
 		}
