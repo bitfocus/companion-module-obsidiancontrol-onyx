@@ -9,14 +9,14 @@ export function UpdateActions(self) {
 		options: [
 			{
 				id: 'cuelist',
-				type: 'number',
+				type: 'textinput',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
 			},
 		],
 		callback: async (event) => {
-			sendCommand(`GQL ${event.options.cuelist}`, self)
+			sendCommand(`GQL ${parseInt(event.options.cuelist)}`, self)
 		},
 	}
 
@@ -27,28 +27,28 @@ export function UpdateActions(self) {
 				type: 'static-text',
 				id: 'info',
 				width: 12,
-				isVisibleExpression: `${self.config.usingManager == true}`,
+				isVisibleExpression: `$(options:usingManager) == true`,
 				label: 'Information',
 				value:
 					'Point cue recall (i.e. cue 1.8) not supported while connected using ONYX Manager. See the module help for more info.',
 			},
 			{
 				id: 'cuelist',
-				type: 'number',
+				type: 'textinput',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
 			},
 			{
 				id: 'cue',
-				type: 'number',
+				type: 'textinput',
 				useVariables: true,
 				label: 'Cue Number',
 				default: 1,
 			},
 		],
 		callback: async (event) => {
-			sendCommand(`GTQ ${event.options.cuelist},${event.options.cue}`, self)
+			sendCommand(`GTQ ${parseInt(event.options.cuelist)},${parseInt(event.options.cue)}`, self)
 		},
 	}
 
@@ -57,14 +57,14 @@ export function UpdateActions(self) {
 		options: [
 			{
 				id: 'cuelist',
-				type: 'number',
+				type: 'textinput',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
 			},
 		],
 		callback: async (event) => {
-			sendCommand(`PQL ${event.options.cuelist}`, self)
+			sendCommand(`PQL ${parseInt(event.options.cuelist)}`, self)
 		},
 	}
 
@@ -73,14 +73,14 @@ export function UpdateActions(self) {
 		options: [
 			{
 				id: 'cuelist',
-				type: 'number',
+				type: 'textinput',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
 			},
 		],
 		callback: async (event) => {
-			sendCommand(`RQL ${event.options.cuelist}`, self)
+			sendCommand(`RQL ${parseInt(event.options.cuelist)}`, self)
 		},
 	}
 
@@ -89,7 +89,7 @@ export function UpdateActions(self) {
 		options: [
 			{
 				id: 'cuelist',
-				type: 'number',
+				type: 'textinput',
 				useVariables: true,
 				label: 'Cuelist Number',
 				default: 1,
@@ -104,7 +104,7 @@ export function UpdateActions(self) {
 			},
 		],
 		callback: async (event) => {
-			sendCommand(`SQL ${event.options.cuelist},${event.options.level}`, self)
+			sendCommand(`SQL ${parseInt(event.options.cuelist)},${event.options.level}`, self)
 		},
 	}
 
@@ -116,20 +116,20 @@ export function UpdateActions(self) {
 				type: 'static-text',
 				id: 'info',
 				width: 12,
-				isVisibleExpression: `${self.config.usingManager == false}`,
+				isVisibleExpression: `$(options:usingManager) == false`,
 				label: 'Warning',
 				value: 'Module not set up to use ONYX Manager. Please check module config.',
 			},
 			{
 				id: 'schedule',
-				type: 'number',
+				type: 'textinput',
 				useVariables: true,
 				label: 'Schedule Number',
 				default: 1,
 			},
 		],
 		callback: async (event) => {
-			sendCommand(`GSC ${event.options.schedule}`, self)
+			sendCommand(`GSC ${parseInt(event.options.schedule)}`, self)
 		},
 	}
 

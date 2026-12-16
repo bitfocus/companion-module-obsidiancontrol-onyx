@@ -2,12 +2,11 @@ import { InstanceStatus, TelnetHelper } from '@companion-module/base'
 
 const payloadRegex = /200 Ok\r\n(.*?)\r\n\.\r\n/s
 const cueRegex = /^(\d+)\s+-\s+(.+)$/
-let receiveBuffer = ''
 
 // Function to send Telnet command to Onyx console
-export async function sendCommand(cmd, self) {
+export function sendCommand(cmd, self) {
 	try {
-		self.socket.send(cmd + '\r\n')
+		self.socket?.send(cmd + '\r\n')
 		self.log('info', `Command sent: ${cmd}`)
 	} catch (err) {
 		self.log('error', `Error when sending command ${cmd}: ${err}`)
@@ -101,7 +100,7 @@ export function createTelnetClient(self) {
 	})
 
 	self.socket.on('data', (buffer) => {
-		receiveBuffer += buffer.toString('utf8')
+		self.receiveBuffer += buffer.toString('utf8')
 
 		const { cuelists, remaining } = extractCuelists(self.receiveBuffer)
 		self.receiveBuffer = remaining

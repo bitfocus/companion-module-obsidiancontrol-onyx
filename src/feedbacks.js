@@ -12,7 +12,7 @@ export async function UpdateFeedbacks(self) {
 			options: [
 				{
 					id: 'cuelist',
-					type: 'number',
+					type: 'textinput',
 					label: 'Cuelist',
 					default: 1,
 					min: 1,
