@@ -60,7 +60,7 @@ export const upgradeScripts = [
 		}
 
 		for (const feedback of props.feedbacks) {
-			if ((feedback.feedbackId = 'cuelist_active')) {
+			if (feedback.feedbackId === 'cuelist_active') {
 				feedback.feedbackId = 'ActiveCuelist'
 				result.updatedFeedbacks.push(feedback)
 			}

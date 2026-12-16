@@ -10,7 +10,6 @@ import { UpdateFeedbacks } from './src/feedbacks.js'
 class ModuleInstance extends InstanceBase {
 	constructor(internal) {
 		super(internal)
-		this.activeCuelists = []
 	}
 
 	async init(config) {
@@ -31,7 +30,11 @@ class ModuleInstance extends InstanceBase {
 	async destroy() {
 		if (this.socket) {
 			this.socket.destroy()
-			delete this.socket
+			this.socket = null
+		}
+		if (this.pollTimer) {
+			clearInterval(this.pollTimer)
+			this.pollTimer = undefined
 		}
 
 		this.log('debug', 'Onyx module instance destroyed.')
@@ -43,9 +46,12 @@ class ModuleInstance extends InstanceBase {
 			this.socket.destroy()
 			this.socket = null
 		}
+		if (this.pollTimer) {
+			clearInterval(this.pollTimer)
+			this.pollTimer = undefined
+		}
 
 		this.config = config
-		this.updateActions() // export actions
 
 		// Create Telnet client
 		if (this.config.host) {
