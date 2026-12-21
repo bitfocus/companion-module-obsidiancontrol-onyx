@@ -52,6 +52,7 @@ class ModuleInstance extends InstanceBase {
 		}
 
 		this.config = config
+		this.updateActions()
 
 		// Create Telnet client
 		if (this.config.host) {

@@ -27,7 +27,7 @@ export function UpdateActions(self) {
 				type: 'static-text',
 				id: 'info',
 				width: 12,
-				isVisibleExpression: `$(options:usingManager) == true`,
+				isVisibleExpression: `${self.config.usingManager === true}`,
 				label: 'Information',
 				value:
 					'Point cue recall (i.e. cue 1.8) not supported while connected using ONYX Manager. See the module help for more info.',
@@ -48,7 +48,8 @@ export function UpdateActions(self) {
 			},
 		],
 		callback: async (event) => {
-			sendCommand(`GTQ ${parseInt(event.options.cuelist)},${parseInt(event.options.cue)}`, self)
+			const cue = String(event.options.cue).trim()
+			sendCommand(`GTQ ${parseInt(event.options.cuelist)},${cue}`, self)
 		},
 	}
 
@@ -116,7 +117,7 @@ export function UpdateActions(self) {
 				type: 'static-text',
 				id: 'info',
 				width: 12,
-				isVisibleExpression: `$(options:usingManager) == false`,
+				isVisibleExpression: `${self.config.usingManager !== true}`,
 				label: 'Warning',
 				value: 'Module not set up to use ONYX Manager. Please check module config.',
 			},
