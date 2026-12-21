@@ -15,8 +15,7 @@ export async function UpdateFeedbacks(self) {
 					type: 'textinput',
 					label: 'Cuelist',
 					default: 1,
-					min: 1,
-					asInteger: true,
+					useVariables: true,
 				},
 			],
 			callback: (feedback) => {
