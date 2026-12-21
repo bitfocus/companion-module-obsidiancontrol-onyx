@@ -1,11 +1,11 @@
 import { InstanceBase, InstanceStatus, runEntrypoint } from '@companion-module/base'
-import { configFields } from './src/config.js'
-import { upgradeScripts } from './src/upgrades.js'
-import { createTelnetClient } from './src/core/client.js'
-import { UpdateActions } from './src/actions.js'
-import { UpdateVariableDefinitions } from './src/variables.js'
-import { UpdatePresetDefinitions } from './src/presets.js'
-import { UpdateFeedbacks } from './src/feedbacks.js'
+import { configFields } from './config.js'
+import { upgradeScripts } from './upgrades.js'
+import { createTelnetClient } from './core/client.js'
+import { UpdateActions } from './actions.js'
+import { UpdateVariableDefinitions } from './variables.js'
+import { UpdatePresetDefinitions } from './presets.js'
+import { UpdateFeedbacks } from './feedbacks.js'
 
 class ModuleInstance extends InstanceBase {
 	constructor(internal) {
