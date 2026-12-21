@@ -1,7 +1,7 @@
 {
   "name": "obsidiancontrol-onyx",
   "version": "2.1.1",
-  "main": "main.js",
+  "main": "src/main.js",
   "type": "module",
   "scripts": {
     "format": "prettier -w .",
