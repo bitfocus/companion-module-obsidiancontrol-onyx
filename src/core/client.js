@@ -7,9 +7,9 @@ const cueRegex = /^(\d+)\s+-\s+(.+)$/
 export function sendCommand(cmd, self) {
 	try {
 		self.socket?.send(cmd + '\r\n')
-		self.log('info', `Command sent: ${cmd}`)
+		self.log('debug', `[client] Command sent: ${cmd}`)
 	} catch (err) {
-		self.log('error', `Error when sending command ${cmd}: ${err}`)
+		self.log('error', `[client] Error when sending command ${cmd}: ${err}`)
 	}
 }
 
