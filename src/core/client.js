@@ -7,9 +7,9 @@ const cueRegex = /^(\d+)\s+-\s+(.+)$/
 export function sendCommand(cmd, self) {
 	try {
 		self.socket?.send(cmd + '\r\n')
-		self.log('info', `Command sent: ${cmd}`)
+		self.log('debug', `[client] Command sent: ${cmd}`)
 	} catch (err) {
-		self.log('error', `Error when sending command ${cmd}: ${err}`)
+		self.log('error', `[client] Error when sending command ${cmd}: ${err}`)
 	}
 }
 
@@ -75,6 +75,7 @@ export function createTelnetClient(self) {
 		// Start polling for active cuelists, only if using ONYX Manager
 		if (self.config.usingManager) {
 			self.log('debug', `Polling interval: ${self.config.polling_interval}`)
+			if (self.pollTimer) clearInterval(self.pollTimer)
 			self.pollTimer = setInterval(() => {
 				sendCommand('QLActive', self)
 			}, self.config.polling_interval)
@@ -97,6 +98,11 @@ export function createTelnetClient(self) {
 			clearInterval(self.pollTimer)
 			self.pollTimer = undefined
 		}
+	})
+
+	// Stop polling on 'end' event in case of peaceful disconnect
+	self.socket.on('end', () => {
+		if (self.pollTimer) clearInterval(self.pollTimer)
 	})
 
 	self.socket.on('data', (buffer) => {
